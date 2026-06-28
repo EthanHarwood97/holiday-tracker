@@ -1,0 +1,59 @@
+# Holiday Tracker Configuration
+
+locations:
+  - name: Cornwall
+    region: Cornwall, UK
+
+# Search dates for accommodation
+search_dates:
+  check_in: "2026-07-01"
+  check_out: "2026-07-31"
+
+# Number of guests
+guests: 4
+
+# Accommodation tracking
+accommodations:
+  - site: booking
+    enabled: true
+    search_terms:
+      - "family holiday rental Cornwall"
+      - "hotel Cornwall family"
+      - "cottage Cornwall holiday"
+  - site: airbnb
+    enabled: true
+    search_terms:
+      - "Cornwall"
+  - site: expedia
+    enabled: true
+    search_terms:
+      - "Cornwall holiday rentals"
+      - "Cornwall hotels family"
+
+# Flight tracking
+flights:
+  enabled: true
+  routes:
+    - origin: LHR
+      destination: NQY
+      depart_range_start: "2026-07-01"
+      depart_range_end: "2026-07-31"
+      return_range_start: "2026-07-01"
+      return_range_end: "2026-07-31"
+
+# Scraper settings
+scraper:
+  request_delay_min: 15     # seconds
+  request_delay_max: 60     # seconds
+  max_retries: 3
+  retry_delay: 120          # seconds after a block/error
+  session_dir: data/sessions
+
+# Analysis settings
+analysis:
+  drop_threshold_percent: 20   # alert if price drops this % below recent average
+  lookback_hours: 24            # compare against this many hours ago
+
+# Database
+database:
+  path: data/tracker.db
